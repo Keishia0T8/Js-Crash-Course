@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Quote Generator</title>
+  <style>
+    body {
+      font-family: Georgia, 'Times New Roman', serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      margin: 0;
+      background-color: #fdf6e3;
+      padding: 1rem;
+      box-sizing: border-box;
+    }
+
+    .card {
+      max-width: 560px;
+      background: white;
+      padding: 2.5rem;
+      border-radius: 12px;
+      box-shadow: 0 2px 12px rgba(0, 0, 0, 0.12);
+      text-align: center;
+    }
+
+    #quote-text {
+      font-size: 1.4rem;
+      color: #333;
+      margin-bottom: 1rem;
+    }
+
+    #quote-author {
+      font-size: 1rem;
+      color: #777;
+      margin-bottom: 1.5rem;
+    }
+
+    #quote-author::before {
+      content: "— ";
+    }
+
+    button {
+      font-size: 1rem;
+      padding: 0.7rem 1.4rem;
+      border: none;
+      border-radius: 6px;
+      background-color: #4a90d9;
+      color: white;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background-color: #3a7bc0;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <p id="quote-text">Loading...</p>
+    <p id="quote-author"></p>
+    <button id="new-quote-btn">New Quote</button>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
