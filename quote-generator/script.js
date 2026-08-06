@@ -1,36 +1,61 @@
-// Task 10: Quote Generator
-// Store an array of quote objects and display one at random, with a
-// "New Quote" button to show another.
+// Task 10 (API version): Quote Generator
+// Instead of a hardcoded array, fetch a random quote live from
+// https://dummyjson.com/quotes/random, with loading and error states.
 
-const quotes = [
-  { text: "The only way to do great work is to love what you do.", author: "Steve Jobs" },
-  { text: "Life is what happens when you're busy making other plans.", author: "John Lennon" },
-  { text: "In the middle of difficulty lies opportunity.", author: "Albert Einstein" },
-  { text: "It always seems impossible until it's done.", author: "Nelson Mandela" },
-  { text: "The best way to predict the future is to create it.", author: "Peter Drucker" },
-  { text: "Do what you can, with what you have, where you are.", author: "Theodore Roosevelt" },
-  { text: "Success is not final, failure is not fatal: it is the courage to continue that counts.", author: "Winston Churchill" },
-  { text: "The only limit to our realization of tomorrow is our doubts of today.", author: "Franklin D. Roosevelt" },
-];
+const QUOTE_API_URL = "https://dummyjson.com/quotes/random";
 
 const quoteTextEl = document.getElementById("quote-text");
 const quoteAuthorEl = document.getElementById("quote-author");
 const newQuoteBtn = document.getElementById("new-quote-btn");
 
-let lastIndex = -1;
-
-function showRandomQuote() {
-  let index;
-  do {
-    index = Math.floor(Math.random() * quotes.length);
-  } while (quotes.length > 1 && index === lastIndex);
-
-  lastIndex = index;
-  const quote = quotes[index];
-  quoteTextEl.textContent = quote.text;
-  quoteAuthorEl.textContent = quote.author;
+function setLoadingState() {
+  quoteTextEl.classList.remove("error");
+  quoteTextEl.textContent = "Loading quote...";
+  quoteAuthorEl.textContent = "";
+  newQuoteBtn.disabled = true;
 }
 
-newQuoteBtn.addEventListener("click", showRandomQuote);
+function setErrorState(message) {
+  quoteTextEl.classList.add("error");
+  quoteTextEl.textContent = message || "Something went wrong loading the quote. Please try again.";
+  quoteAuthorEl.textContent = "";
+  newQuoteBtn.disabled = false;
+}
 
-showRandomQuote();
+function setQuote(quote, author) {
+  quoteTextEl.classList.remove("error");
+  quoteTextEl.textContent = quote;
+  quoteAuthorEl.textContent = author;
+  newQuoteBtn.disabled = false;
+}
+
+async function fetchRandomQuote() {
+  setLoadingState();
+
+  try {
+    const response = await fetch(QUOTE_API_URL);
+
+    if (!response.ok) {
+      throw new Error(`Request failed with status ${response.status}`);
+    }
+
+    const data = await response.json();
+
+    // dummyjson returns { id, quote, author }
+    const text = data.quote || data.text;
+    const author = data.author;
+
+    if (!text) {
+      throw new Error("Unexpected response shape from quote API.");
+    }
+
+    setQuote(text, author);
+  } catch (err) {
+    setErrorState("Couldn't load a quote right now. Check your connection and try again.");
+    console.error("Failed to fetch quote:", err);
+  }
+}
+
+newQuoteBtn.addEventListener("click", fetchRandomQuote);
+
+fetchRandomQuote();
