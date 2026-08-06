@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Character &amp; Word Counter</title>
+  <style>
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      margin: 0;
+      background-color: #f5f5f5;
+    }
+
+    .panel {
+      width: 90%;
+      max-width: 500px;
+    }
+
+    textarea {
+      width: 100%;
+      height: 160px;
+      font-size: 1rem;
+      padding: 0.75rem;
+      box-sizing: border-box;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      resize: vertical;
+      font-family: inherit;
+    }
+
+    .stats {
+      margin-top: 1rem;
+      display: flex;
+      justify-content: space-between;
+      font-size: 1rem;
+      color: #333;
+    }
+
+    .stats span {
+      font-weight: bold;
+      color: #4a90d9;
+    }
+  </style>
+</head>
+<body>
+  <div class="panel">
+    <h1>Character &amp; Word Counter</h1>
+    <textarea id="text-input" placeholder="Start typing..."></textarea>
+    <div class="stats">
+      <div>Character Count: <span id="char-count">0</span></div>
+      <div>Word Count: <span id="word-count">0</span></div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
